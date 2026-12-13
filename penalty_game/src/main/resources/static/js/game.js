@@ -32,15 +32,16 @@ let isPresentingResolution = false;
 let chatSocket = null;
 let chatRoomId = null;
 
-const chatLog = document.querySelector("#chat-log");
 const chatStatus = document.querySelector("#chat-status");
 const quickChatButtons = [...document.querySelectorAll("[data-phrase]")];
+const quickChatOverlay = document.querySelector("#quick-chat-overlay");
+const quickChatText = quickChatOverlay.querySelector("strong");
+let quickChatTimer = null;
 
 const chatLabels = {
-    HELLO: "Xin chào!",
-    GOOD_LUCK: "Chúc may mắn!",
-    NICE_SHOT: "Sút đẹp!",
-    REMATCH: "Chơi lại nhé?"
+    NOOB: "Non",
+    LOSE_SWEETIE: "Thua đi cưng",
+    PRACTICE_MORE: "Về luyện thêm vài năm rồi quay lại"
 };
 
 function showMessage(message, isError = false) {
@@ -168,7 +169,7 @@ function connectChat() {
     chatSocket = new WebSocket(`${protocol}//${window.location.host}/ws/game`);
     chatSocket.addEventListener("open", function () {
         chatStatus.textContent = "Đã kết nối";
-        appendChatMessage("Hệ thống", "Đã kết nối chat nhanh.", false);
+        chatSocket.send(JSON.stringify({ type: "JOIN_ROOM", roomId: chatRoomId }));
     });
     chatSocket.addEventListener("close", function () {
         chatStatus.textContent = "Mất kết nối";
@@ -176,16 +177,17 @@ function connectChat() {
     chatSocket.addEventListener("message", function (event) {
         const payload = JSON.parse(event.data);
         if (payload.type !== "QUICK_CHAT") return;
-        appendChatMessage(payload.userId === player?.userId ? "Bạn" : "Đối thủ", chatLabels[payload.phraseCode] || payload.phraseCode, payload.userId === player?.userId);
+        if (payload.userId !== player?.userId) showQuickChat(chatLabels[payload.phraseCode] || payload.phraseCode);
     });
 }
 
-function appendChatMessage(sender, text, own) {
-    const message = document.createElement("div");
-    message.className = `chat-message${own ? " own" : ""}`;
-    message.textContent = `${sender}: ${text}`;
-    chatLog.append(message);
-    chatLog.scrollTop = chatLog.scrollHeight;
+function showQuickChat(text) {
+    window.clearTimeout(quickChatTimer);
+    quickChatText.textContent = text;
+    quickChatOverlay.classList.remove("hidden");
+    quickChatTimer = window.setTimeout(function () {
+        quickChatOverlay.classList.add("hidden");
+    }, 3500);
 }
 
 quickChatButtons.forEach((button) => {

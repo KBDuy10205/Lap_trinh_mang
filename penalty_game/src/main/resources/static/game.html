@@ -17,6 +17,14 @@
         </header>
 
         <p id="message" class="message">Đang đồng bộ trạng thái trận...</p>
+        <section class="quick-chat-bar" aria-label="Tin nhắn nhanh">
+            <span id="chat-status" class="chat-status">Đang kết nối chat...</span>
+            <div class="quick-chat-buttons">
+                <button type="button" data-phrase="NOOB">Non</button>
+                <button type="button" data-phrase="LOSE_SWEETIE">Thua đi cưng</button>
+                <button type="button" data-phrase="PRACTICE_MORE">Về luyện thêm vài năm rồi quay lại</button>
+            </div>
+        </section>
         <section class="game-card">
             <div class="scoreboard">
                 <div class="score-player"><span id="player-one-name">Người chơi 1</span><strong id="score-one">0</strong></div>
@@ -32,6 +40,7 @@
                 <div id="local-figure" class="footballer local-player striker"><span class="head"></span><span class="shirt"></span><span class="arm arm-left"></span><span class="arm arm-right"></span><span class="leg leg-left"></span><span class="leg leg-right"></span><span id="local-figure-label" class="figure-label">Bạn · Người sút</span></div>
                 <div class="ball" aria-label="Bóng đá"></div><div class="pitch-caption"><span id="scene-caption">Tấn công khung thành đối phương</span></div>
                 <div id="resolution-overlay" class="resolution-overlay hidden"><strong id="resolution-outcome"></strong><span>Lượt kế tiếp sau <b id="resolution-countdown">3</b></span></div>
+                <div id="quick-chat-overlay" class="quick-chat-overlay hidden" aria-live="assertive"><strong></strong></div>
             </div>
 
             <div id="choice-area" class="choice-panel">
@@ -49,22 +58,6 @@
                 <a class="button-link" href="/home.html">Về sảnh game</a>
             </section>
 
-            <section class="quick-chat-card">
-                <div class="quick-chat-heading">
-                    <div>
-                        <p class="eyebrow">TRÒ CHUYỆN NHANH</p>
-                        <h2>Chat với đối thủ</h2>
-                    </div>
-                    <span id="chat-status" class="chat-status">Đang kết nối...</span>
-                </div>
-                <div id="chat-log" class="chat-log" aria-live="polite"></div>
-                <div class="quick-chat-buttons">
-                    <button type="button" data-phrase="HELLO">Xin chào</button>
-                    <button type="button" data-phrase="GOOD_LUCK">Chúc may mắn</button>
-                    <button type="button" data-phrase="NICE_SHOT">Sút đẹp!</button>
-                    <button type="button" data-phrase="REMATCH">Chơi lại nhé</button>
-                </div>
-            </section>
         </section>
     </main>
     <script src="/js/game.js?v=20261117-visual4"></script>

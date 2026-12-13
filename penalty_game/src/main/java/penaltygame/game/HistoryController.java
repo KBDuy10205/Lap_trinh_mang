@@ -2,6 +2,7 @@ package penaltygame.game;
 
 import java.util.Map;
 
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,6 +27,11 @@ public class HistoryController {
 		if (userId == null) {
 			return ResponseEntity.status(401).body(Map.of("code", "UNAUTHENTICATED"));
 		}
-		return ResponseEntity.ok(gameService.history(userId));
+		try {
+			return ResponseEntity.ok(gameService.history(userId));
+		} catch (DataAccessException exception) {
+			return ResponseEntity.status(503).body(Map.of("code", "HISTORY_UNAVAILABLE",
+					"message", "Không thể tải lịch sử đấu. Hãy kiểm tra kết nối và schema MySQL."));
+		}
 	}
 }
