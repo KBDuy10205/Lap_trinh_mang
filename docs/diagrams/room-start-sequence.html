@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: Arial, sans-serif; }
+  .title { font-size: 30px; font-weight: 700; fill: #17365d; }
+  .participant { fill: #eef4ff; stroke: #7aa3e5; stroke-width: 2; rx: 12; }
+  .service { fill: #e7f6ec; stroke: #66a979; stroke-width: 2; rx: 12; }
+  .data { fill: #f3eeff; stroke: #9b82c8; stroke-width: 2; rx: 12; }
+  .label { font-size: 17px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+  .life { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 7; }
+  .call { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+  .return { stroke: #475569; stroke-width: 2; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+  .msg { font-size: 15px; fill: #334155; text-anchor: middle; }
+  .note { font-size: 14px; fill: #64748b; text-anchor: middle; font-style: italic; }
+</style>
+<svg viewBox="0 0 1500 1000" width="1500" height="1000" role="img" aria-label="Trình tự tạo phòng và bắt đầu trận">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1000" fill="#fff"/>
+  <text x="750" y="52" class="title" text-anchor="middle">Hình 3.3. Trình tự tạo phòng, tham gia và bắt đầu trận</text>
+
+  <rect x="55" y="95" width="170" height="58" class="participant"/><text x="140" y="130" class="label">Người chơi A</text>
+  <rect x="310" y="95" width="170" height="58" class="participant"/><text x="395" y="130" class="label">Người chơi B</text>
+  <rect x="565" y="95" width="190" height="58" class="service"/><text x="660" y="130" class="label">Spring Boot API</text>
+  <rect x="840" y="95" width="190" height="58" class="service"/><text x="935" y="130" class="label">RoomService</text>
+  <rect x="1115" y="95" width="150" height="58" class="data"/><text x="1190" y="130" class="label">MySQL</text>
+  <rect x="1310" y="95" width="160" height="58" class="service"/><text x="1390" y="122" class="label">GameSession</text><text x="1390" y="143" class="label">Service</text>
+  <path d="M140 153 V930 M395 153 V930 M660 153 V930 M935 153 V930 M1190 153 V930 M1390 153 V930" class="life"/>
+
+  <path d="M140 215 H660" class="call"/><text x="400" y="203" class="msg">1. POST /api/rooms</text>
+  <path d="M660 270 H935" class="call"/><text x="797" y="258" class="msg">2. create(userId)</text>
+  <path d="M935 325 H1190" class="call"/><text x="1062" y="313" class="msg">3. Tạo WAITING, slot 1</text>
+  <path d="M1190 375 H935" class="return"/><text x="1062" y="365" class="note">roomId, roomCode</text>
+  <path d="M660 430 H140" class="return"/><text x="400" y="419" class="msg">4. 201 + snapshot phòng</text>
+
+  <path d="M395 500 H660" class="call"/><text x="528" y="488" class="msg">5. POST /api/rooms/join</text>
+  <path d="M660 555 H935" class="call"/><text x="797" y="543" class="msg">6. join(userId, roomCode)</text>
+  <path d="M935 610 H1190" class="call"/><text x="1062" y="598" class="msg">7. FOR UPDATE, kiểm tra, thêm slot</text>
+  <path d="M1190 660 H935" class="return"/><text x="1062" y="650" class="note">Phòng đủ hai người</text>
+  <path d="M660 710 H395" class="return"/><text x="528" y="700" class="msg">8. 200 + snapshot phòng</text>
+
+  <path d="M140 785 H660" class="call"/><text x="400" y="773" class="msg">9. POST /api/game/start</text>
+  <path d="M660 840 H1390" class="call"/><text x="1025" y="828" class="msg">10. Tạo MatchSession, matches và match_players</text>
+  <path d="M1390 895 H660" class="return"/><text x="1025" y="885" class="note">Snapshot lượt đầu · phòng PLAYING</text>
+  <path d="M660 945 H140" class="return"/><text x="400" y="935" class="msg">11. 200 OK; người B nhận qua polling</text>
+</svg>
+</html>

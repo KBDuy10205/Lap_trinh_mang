@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: Arial, sans-serif; }
+  .title { font-size: 30px; font-weight: 700; fill: #17365d; }
+  .boundary { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 20; }
+  .boundary-title { font-size: 22px; font-weight: 700; fill: #334155; }
+  .actor { fill: #f2f4f7; stroke: #98a2b3; stroke-width: 2; rx: 13; }
+  .usecase { fill: #eef4ff; stroke: #7aa3e5; stroke-width: 2; rx: 28; }
+  .actor-label { font-size: 17px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+  .usecase-label { font-size: 17px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+  .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+</style>
+<svg viewBox="0 0 1400 860" width="1400" height="860" role="img" aria-label="Sơ đồ ca sử dụng">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="860" fill="#fff"/>
+  <text x="700" y="52" class="title" text-anchor="middle">Hình 3.1. Tác nhân và ca sử dụng chính</text>
+
+  <rect x="315" y="100" width="1040" height="680" class="boundary"/>
+  <text x="835" y="140" class="boundary-title" text-anchor="middle">HỆ THỐNG GAME ĐÁ LUÂN LƯU TRỰC TUYẾN</text>
+
+  <circle cx="145" cy="225" r="26" fill="#f2f4f7" stroke="#98a2b3" stroke-width="2"/>
+  <path d="M145 251 L145 320 M105 278 L185 278 M145 320 L115 360 M145 320 L175 360" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="55" y="378" width="180" height="54" class="actor"/>
+  <text x="145" y="411" class="actor-label">Khách</text>
+
+  <circle cx="145" cy="490" r="26" fill="#f2f4f7" stroke="#98a2b3" stroke-width="2"/>
+  <path d="M145 516 L145 585 M105 543 L185 543 M145 585 L115 625 M145 585 L175 625" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="40" y="643" width="210" height="54" class="actor"/>
+  <text x="145" y="676" class="actor-label">Người chơi đã đăng nhập</text>
+
+  <circle cx="145" cy="710" r="26" fill="#f2f4f7" stroke="#98a2b3" stroke-width="2"/>
+  <path d="M145 736 L145 775 M105 760 L185 760" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="55" y="785" width="180" height="48" class="actor"/>
+  <text x="145" y="816" class="actor-label">Chủ phòng</text>
+
+  <rect x="400" y="190" width="235" height="70" class="usecase"/>
+  <text x="517" y="233" class="usecase-label">Đăng ký / Đăng nhập</text>
+  <rect x="725" y="190" width="235" height="70" class="usecase"/>
+  <text x="842" y="233" class="usecase-label">Tạo phòng / Vào phòng</text>
+  <rect x="1050" y="190" width="235" height="70" class="usecase"/>
+  <text x="1167" y="233" class="usecase-label">Cập nhật sẵn sàng</text>
+
+  <rect x="400" y="375" width="235" height="70" class="usecase"/>
+  <text x="517" y="418" class="usecase-label">Bắt đầu trận</text>
+  <rect x="725" y="375" width="235" height="70" class="usecase"/>
+  <text x="842" y="418" class="usecase-label">Chọn hướng sút / bắt</text>
+  <rect x="1050" y="375" width="235" height="70" class="usecase"/>
+  <text x="1167" y="418" class="usecase-label">Gửi chat nhanh</text>
+
+  <rect x="560" y="590" width="235" height="70" class="usecase"/>
+  <text x="677" y="633" class="usecase-label">Bỏ cuộc / Chơi lại</text>
+  <rect x="900" y="590" width="235" height="70" class="usecase"/>
+  <text x="1017" y="633" class="usecase-label">Xem lịch sử trận</text>
+
+  <path d="M235 405 C300 405 325 235 400 235" class="edge"/>
+  <path d="M250 670 C370 670 490 625 560 625" class="edge"/>
+  <path d="M250 670 C430 670 720 625 900 625" class="edge"/>
+  <path d="M250 670 C410 670 610 410 725 410" class="edge"/>
+  <path d="M250 670 C500 670 870 410 1050 410" class="edge"/>
+  <path d="M250 670 C430 670 610 230 725 230" class="edge"/>
+  <path d="M250 670 C600 670 990 230 1050 230" class="edge"/>
+  <path d="M235 810 C310 810 350 410 400 410" class="edge"/>
+</svg>
+</html>

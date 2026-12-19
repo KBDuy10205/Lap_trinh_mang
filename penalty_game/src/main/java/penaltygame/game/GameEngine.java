@@ -47,8 +47,11 @@ public class GameEngine {
 		if (finished) return null;
 		TurnOutcome outcome;
 		if (shooterChoice == null) outcome = TurnOutcome.MISS;
-		else if (keeperChoice == null || shooterChoice != keeperChoice) outcome = TurnOutcome.GOAL;
-		else outcome = TurnOutcome.SAVED;
+		else if (keeperChoice == null) outcome = TurnOutcome.GOAL;
+		else if (shooterChoice == Direction.CENTER && keeperChoice == Direction.CENTER) outcome = TurnOutcome.SAVED;
+		else if (shooterChoice != Direction.CENTER && keeperChoice != Direction.CENTER
+				&& shooterChoice != keeperChoice) outcome = TurnOutcome.SAVED;
+		else outcome = TurnOutcome.GOAL;
 		int shooter = shooterSlot();
 		if (outcome == TurnOutcome.GOAL) addGoal(shooter);
 		TurnResult result = new TurnResult(turnNo, shooter, keeperSlot(), shooterChoice, keeperChoice, outcome,
